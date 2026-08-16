@@ -1,0 +1,378 @@
+<!doctype html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>for when you're sad ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Mono&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#dfe8f2;
+  color:#26384d;
+  font-family:"Cormorant Garamond",serif;
+}
+
+.page{
+  max-width:900px;
+  margin:auto;
+  padding:35px 22px 70px;
+  min-height:100vh;
+  background:
+    radial-gradient(#7c9ab5 1px,transparent 1px);
+  background-size:22px 22px;
+}
+
+.top{
+  font:10px "DM Mono";
+  letter-spacing:2px;
+  display:flex;
+  justify-content:space-between;
+  text-transform:uppercase;
+}
+
+.stamp{
+  background:#fdf8ef;
+  padding:8px;
+  border:1px solid #526d86;
+  transform:rotate(3deg);
+}
+
+h1{
+  text-align:center;
+  font-size:clamp(55px,10vw,100px);
+  line-height:.82;
+  margin:70px 0 18px;
+  font-style:italic;
+  font-weight:500;
+}
+
+.sub{
+  text-align:center;
+  font-size:24px;
+}
+
+.note{
+  max-width:650px;
+  margin:35px auto;
+  background:#fdf8ef;
+  padding:28px;
+  text-align:center;
+  font-size:23px;
+  box-shadow:7px 8px #9db3c7;
+  transform:rotate(-1deg);
+}
+
+.controls{
+  text-align:center;
+  margin:35px;
+}
+
+button{
+  background:#526d86;
+  color:white;
+  border:1px solid #31495f;
+  padding:13px 20px;
+  font:11px "DM Mono";
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.04);
+}
+
+.messages{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;
+  margin-top:30px;
+}
+
+.message{
+  background:#fdf8ef;
+  padding:24px 18px;
+  min-height:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:21px;
+  box-shadow:4px 5px #a8bac9;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.message:hover{
+  transform:translateY(-5px) rotate(-1deg);
+}
+
+.footer{
+  text-align:center;
+  margin-top:55px;
+  font-style:italic;
+  font-size:19px;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#1c3044aa;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.open{
+  display:flex;
+}
+
+.card{
+  max-width:600px;
+  width:100%;
+  background:#fdf8ef;
+  padding:45px 35px 35px;
+  box-shadow:12px 12px #9db3c7;
+  transform:rotate(-1deg);
+  position:relative;
+  text-align:center;
+}
+
+.close{
+  position:absolute;
+  right:10px;
+  top:8px;
+  background:none!important;
+  color:#526d86!important;
+  border:0!important;
+  font-size:22px!important;
+}
+
+.num{
+  font:10px "DM Mono";
+  letter-spacing:2px;
+  color:#526d86;
+  text-transform:uppercase;
+}
+
+.reason{
+  font-size:35px;
+  line-height:1.08;
+  margin:25px 0 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="top">
+<span>for you ♡</span>
+<span class="stamp">open when sad</span>
+</div>
+
+<h1>hey,<br>come here.</h1>
+
+<div class="sub">
+you don't have to be okay right now ♡
+</div>
+
+<div class="note">
+I don't know exactly what you're feeling right now,
+but I want you to know that you don't have to deal
+with all of it alone.
+</div>
+
+<div class="controls">
+<button onclick="randomMessage()">GIVE ME A MESSAGE</button>
+</div>
+
+<div id="messages" class="messages"></div>
+
+<div class="footer">
+made for the days when everything feels a little too much ♡
+</div>
+
+</div>
+
+<div id="modal" class="modal"
+onclick="if(event.target===this)closeMessage()">
+
+<div class="card">
+
+<button class="close" onclick="closeMessage()">×</button>
+
+<div id="num" class="num"></div>
+
+<div id="reason" class="reason"></div>
+
+<button onclick="nextMessage()">ANOTHER ONE ♥</button>
+
+</div>
+</div>
+
+<script>
+
+const messages = [
+
+"Hey. Breathe for a second. You don't have to solve everything tonight. ♡",
+
+"You are allowed to have bad days. Having one doesn't make you weak.",
+
+"I wish I could give you a really big hug right now.",
+
+"Whatever happened today, it doesn't change how much you mean to me.",
+
+"You don't have to pretend you're okay around me.",
+
+"You can be quiet. You can rant. You can cry. You can say nothing. I'll still be here.",
+
+"Please remember that one horrible moment doesn't get to define your entire life.",
+
+"You're doing better than you think you are.",
+
+"You don't have to have everything figured out yet.",
+
+"Drink some water. Unclench your jaw. Drop your shoulders. Breathe. ♡",
+
+"If today sucked, that's okay. Tomorrow gets another chance.",
+
+"I believe in you, even on the days when you don't believe in yourself.",
+
+"You are so much more than whatever is making you sad right now.",
+
+"You're allowed to rest. You don't have to earn it.",
+
+"I know I can't magically fix everything, but I can listen.",
+
+"You never have to apologize for having feelings.",
+
+"I hope you know that someone out here is thinking about you.",
+
+"You make my life better simply by being in it.",
+
+"I'd choose to know you again and again.",
+
+"Your feelings aren't annoying. You aren't annoying.",
+
+"You don't have to make yourself smaller just because you're having a hard time.",
+
+"Whatever you're going through, you don't have to carry it perfectly.",
+
+"I am proud of you for making it through today.",
+
+"Even if all you managed today was getting through it, that counts.",
+
+"Please be gentle with yourself tonight.",
+
+"You deserve the same kindness you give everyone else.",
+
+"I wish I could sit next to you right now and just exist with you.",
+
+"There's no pressure to talk. Just know I'm here.",
+
+"You're important to me. More than you probably realize.",
+
+"Your bad mood isn't going to scare me away.",
+
+"You don't have to be funny or happy or energetic for me to want you around.",
+
+"Even the strongest people need somewhere safe to fall sometimes.",
+
+"You're not a burden for needing someone.",
+
+"Whatever happened, we'll take it one tiny step at a time.",
+
+"Eat something if you haven't. Drink some water. Put on something comfy. Tiny things count.",
+
+"Your brain is allowed to be tired. Give it a little break.",
+
+"You are loved on your good days AND your awful ones.",
+
+"Nothing about today makes you less worthy of love.",
+
+"I hope you remember that there are still so many good days you haven't lived yet.",
+
+"Someday this will be something you look back on and realize you survived.",
+
+"You don't have to know how everything ends. Just get through this moment.",
+
+"I'm not going anywhere just because you're sad.",
+
+"You can always come to me without having the perfect words.",
+
+"I'd rather hear the messy version than have you deal with everything alone.",
+
+"Please don't be so hard on someone I love. Yes, I'm talking about you.",
+
+"You're my favorite idiot, even when you're a sad idiot. ♡",
+
+"Okay, enough bullying yourself. Your brain is being rude and I'm filing a complaint.",
+
+"Consider this your official permission slip to do absolutely nothing for a little while.",
+
+"One breath. Then another. That's enough for right now.",
+
+"I love you. That's it. That's the message. ♡"
+
+];
+
+let current=0;
+
+const container=document.getElementById("messages");
+
+for(let i=0;i<messages.length;i++){
+
+let d=document.createElement("div");
+
+d.className="message";
+
+d.innerHTML="♡<br><small>message "+(i+1)+"</small>";
+
+d.onclick=()=>openMessage(i);
+
+container.appendChild(d);
+
+}
+
+function openMessage(i){
+
+current=i;
+
+document.getElementById("num").textContent=
+"message "+(i+1)+" of "+messages.length;
+
+document.getElementById("reason").textContent=
+messages[i];
+
+document.getElementById("modal").classList.add("open");
+
+}
+
+function closeMessage(){
+
+document.getElementById("modal").classList.remove("open");
+
+}
+
+function nextMessage(){
+
+openMessage((current+1)%messages.length);
+
+}
+
+function randomMessage(){
+
+openMessage(Math.floor(Math.random()*messages.length));
+
+}
+
+</script>
+
+</body>
+</html>
